@@ -1,0 +1,9 @@
+checks:
+  - name: tests
+    run: python3 -m unittest discover -s tests -t .
+    kind: test
+    timeout: 300
+  - name: compile
+    run: python3 -m compileall -q splitpot tests
+    kind: build
+    timeout: 60

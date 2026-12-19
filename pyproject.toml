@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "splitpot"
+version = "0.1.0"
+description = "Track shared expenses in a group and see who owes whom."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+splitpot = "splitpot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["splitpot*"]
+
+[tool.setuptools.package-data]
+splitpot = ["web/static/*"]

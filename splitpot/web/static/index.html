@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Splitpot</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◐</span>
+      <span>Splitpot</span>
+    </div>
+    <label class="group-picker">
+      <span class="visually-hidden">Group</span>
+      <select id="group-select" aria-label="Group"></select>
+    </label>
+  </header>
+
+  <main id="app">
+    <section class="summary" aria-live="polite">
+      <div>
+        <h1 id="group-name">Loading…</h1>
+        <p id="group-meta" class="muted"></p>
+      </div>
+      <div class="total">
+        <span class="muted">Total spent</span>
+        <strong id="group-total">—</strong>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="balances-title">
+        <h2 id="balances-title">Balances</h2>
+        <ul id="balances" class="balances"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="add-title">
+        <h2 id="add-title">Add an expense</h2>
+        <form id="expense-form" novalidate>
+          <label>Description
+            <input name="description" required maxlength="140" placeholder="Dinner at Luigi's">
+          </label>
+          <div class="row">
+            <label>Amount
+              <input name="amount" required inputmode="decimal" placeholder="60.00">
+            </label>
+            <label>Date
+              <input name="spent_at" type="date">
+            </label>
+          </div>
+          <div class="row">
+            <label>Paid by
+              <select name="paid_by" id="paid-by"></select>
+            </label>
+            <label>Category
+              <select name="category" id="category"></select>
+            </label>
+          </div>
+          <fieldset>
+            <legend>Split equally between</legend>
+            <div id="split-members" class="chips"></div>
+          </fieldset>
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <button type="submit">Add expense</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="expenses-title">
+      <div class="card-head">
+        <h2 id="expenses-title">Expenses</h2>
+        <form id="filter-form" class="filters">
+          <label>From <input type="date" name="from"></label>
+          <label>To <input type="date" name="to"></label>
+          <button type="submit" class="secondary">Filter</button>
+        </form>
+      </div>
+      <table class="expenses">
+        <thead>
+          <tr><th>Date</th><th>Description</th><th>Category</th><th>Paid by</th><th class="num">Amount</th></tr>
+        </thead>
+        <tbody id="expense-rows"></tbody>
+      </table>
+      <nav class="pager" aria-label="Expense pages">
+        <button id="prev-page" class="secondary" type="button">← Newer</button>
+        <span id="page-info" class="muted"></span>
+        <button id="next-page" class="secondary" type="button">Older →</button>
+      </nav>
+    </section>
+
+    <section class="card" aria-labelledby="activity-title">
+      <h2 id="activity-title">Recent activity</h2>
+      <ol id="activity" class="activity"></ol>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
