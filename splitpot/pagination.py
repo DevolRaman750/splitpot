@@ -20,7 +20,9 @@ class Page:
 
     @property
     def pages(self) -> int:
-        return max(1, self.total // self.size)
+        # Use ceiling division so a partially‑filled final page is counted.
+        # When total is 0 we still report a single empty page.
+        return max(1, -(-self.total // self.size))
 
     @property
     def has_next(self) -> bool:
