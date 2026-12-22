@@ -43,6 +43,18 @@ class MonthlyReportTests(SplitpotTestCase):
         ])
         self.assertEqual(report["largest_expense"]["description"], "Birthday dinner")
 
+    def test_monthly_totals_include_the_last_day(self):
+        group, ids = self.make_group("Month boundary")
+        for timestamp in ("2026-03-15T12:00", "2026-03-31", "2026-03-31T23:59:59",
+                          "2026-04-01"):
+            self.add_expense(group.id, ids["Ana"], "10.00", timestamp)
+
+        response = self.client.get(f"/api/groups/{group.id}/reports/monthly?month=2026-03")
+        self.assertEqual(response.status, 200, response.text)
+        report = response.json()
+        self.assertEqual(report["expense_count"], 3)
+        self.assertEqual(report["total"], "30.00")
+
     def test_by_member(self):
         report = self.sp.reports.monthly(self.group.id, 2026, 3)
         rows = {r["name"]: r for r in report["by_member"]}

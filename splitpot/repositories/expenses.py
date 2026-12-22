@@ -121,7 +121,8 @@ class ExpenseRepository:
                 params.append(filters.date_from.isoformat())
             if filters.date_to is not None:
                 clauses.append("e.spent_at <= ?")
-                params.append(filters.date_to.isoformat())
+                # Stored timestamps are ISO text with second precision.
+                params.append(filters.date_to.isoformat() + "T23:59:59")
             if filters.category:
                 clauses.append("e.category = ?")
                 params.append(filters.category)

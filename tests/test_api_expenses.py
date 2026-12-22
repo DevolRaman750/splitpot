@@ -84,6 +84,18 @@ class ExpenseApiTests(SplitpotTestCase):
         self.assertEqual([e["spent_at"][:10] for e in food["expenses"]],
                          ["2026-04-12", "2026-03-02"])
 
+    def test_date_range_includes_the_entire_last_day(self):
+        for timestamp in ("2026-03-30T23:59:59", "2026-03-31",
+                          "2026-03-31T23:59:59", "2026-04-01"):
+            self.add_expense(self.group.id, self.ids["Ana"], spent_at=timestamp)
+
+        response = self.client.get(f"{self.base}?from=2026-03-31&to=2026-03-31")
+        self.assertEqual(response.status, 200, response.text)
+        body = response.json()
+        self.assertEqual([e["spent_at"] for e in body["expenses"]],
+                         ["2026-03-31T23:59:59", "2026-03-31T00:00:00"])
+        self.assertEqual(body["pagination"]["total"], 2)
+
     def test_bad_filters(self):
         self.assertError(self.client.get(f"{self.base}?from=2026-04-01&to=2026-03-01"), 422,
                          field="from")
