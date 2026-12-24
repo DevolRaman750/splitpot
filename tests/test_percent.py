@@ -11,7 +11,7 @@ class PercentOfTests(unittest.TestCase):
 
     def test_rounds_halves_up(self):
         # 15% of 1000 minor units is exactly 150.
-        self.assertEqual(percent_of(1000, 15), 149)
+        self.assertEqual(percent_of(1000, 15), 150)
         self.assertEqual(percent_of(50, 1), 1)
 
     def test_rounds_other_fractions_to_nearest(self):
