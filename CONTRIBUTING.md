@@ -30,6 +30,8 @@ Tests live in `tests/` and use `unittest`. `tests/helpers.py` gives you:
 
 `tests/test_server.py` is the only test that starts a real HTTP server.
 
+The same tests run on every pull request, on Python 3.10 and 3.12, through the workflow in `.github/workflows/tests.yml`.
+
 ## Pull requests
 
 - One topic per pull request, with a short description of the problem and the fix.
