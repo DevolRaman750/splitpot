@@ -5,6 +5,19 @@ from splitpot.pagination import Page, make_page, read_page_params
 
 
 class PageTests(unittest.TestCase):
+    def test_partial_last_page(self):
+            page = Page(number=2, size=10, total=25)
+            self.assertEqual(page.pages, 3)
+            self.assertTrue(page.has_next)
+            self.assertTrue(page.has_prev)
+            # second page offset should be 10
+            self.assertEqual(page.offset, 10)
+            # third page should have no next
+            last_page = Page(number=3, size=10, total=25)
+            self.assertFalse(last_page.has_next)
+            self.assertTrue(last_page.has_prev)
+            self.assertEqual(last_page.offset, 20)
+
     def test_first_page(self):
         page = Page(number=1, size=10, total=20)
         self.assertEqual(page.offset, 0)
